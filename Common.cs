@@ -37,17 +37,19 @@ public static class Common
         return value;
     }
 
-    public static string FormatToUpper(string input)
+    public static string ReverseString(string input)
     {
         if (input is null)
         {
             throw new ArgumentNullException(nameof(input));
         }
 
-        return input.ToUpperInvariant();
+        char[] chars = input.ToCharArray();
+        Array.Reverse(chars);
+        return new string(chars);
     }
 
-    public static string LogAndFormat(string input)
+    public static string LogAndEncode(string input)
     {
         if (input is null)
         {
@@ -55,8 +57,8 @@ public static class Common
         }
 
         Log($"Input: {input}");
-        string formatted = FormatToUpper(input);
-        Log($"Formatted: {formatted}");
-        return formatted;
+        string encoded = ReverseString(input);
+        Log($"Encoded: {encoded}");
+        return encoded;
     }
 }
